@@ -1,0 +1,50 @@
+{
+ "US_GDP": {
+  "key": "US_GDP",
+  "label": "US real GDP (quarterly, 1947-2026)",
+  "fk": "q",
+  "log": true,
+  "J": -0.10011619331854403,
+  "phi": 0.9427019754671119,
+  "kappa": 3.671590330783746,
+  "half_life_years": 0.18878663415915048,
+  "t0": "2020-04-01",
+  "rmse": 0.006676389121926727,
+  "adjusted_lr_osc": 30.591762305894576,
+  "adjusted_boot_p_osc": 0.01,
+  "adjusted_period_osc": 5.238967220236479,
+  "adjusted_zeta_osc": 0.4999999999999478
+ },
+ "US_UNRATE": {
+  "key": "US_UNRATE",
+  "label": "US unemployment rate (monthly, 1948-2026)",
+  "fk": "m",
+  "log": false,
+  "J": 11.070953368630052,
+  "phi": 0.9107689806549936,
+  "kappa": 2.5547936988077757,
+  "half_life_years": 0.2713123885045632,
+  "t0": "2020-04-01",
+  "rmse": 0.45810370918200843,
+  "adjusted_lr_osc": 124.91804900502703,
+  "adjusted_boot_p_osc": 0.01,
+  "adjusted_period_osc": 6.102912503450787,
+  "adjusted_zeta_osc": 0.4999999999999797
+ },
+ "US_INDPRO": {
+  "key": "US_INDPRO",
+  "label": "US industrial production (monthly, 1948-2026)",
+  "fk": "m",
+  "log": true,
+  "J": -0.20488570110273782,
+  "phi": 0.7938115230826553,
+  "kappa": 4.163514542304229,
+  "half_life_years": 0.1664812680530075,
+  "t0": "2020-04-01",
+  "rmse": 0.01122104321837197,
+  "adjusted_lr_osc": 106.45736862262254,
+  "adjusted_boot_p_osc": 0.01,
+  "adjusted_period_osc": 4.007463565183085,
+  "adjusted_zeta_osc": 0.4999999999999345
+ }
+}

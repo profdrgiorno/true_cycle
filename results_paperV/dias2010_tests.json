@@ -1,0 +1,58 @@
+{
+ "mc": {
+  "Random walk": {
+   "sd": 0.019371773712135845,
+   "corr_level": NaN,
+   "corr_incr": NaN,
+   "sd_ratio": NaN
+  },
+  "Random walk + genuine cycle": {
+   "sd": 0.012305000844281884,
+   "corr_level": 0.10379451237343972,
+   "corr_incr": 0.3534311243139554,
+   "sd_ratio": 0.5209676392211082
+  }
+ },
+ "placebo": {
+  "SP500": {
+   "real_sd": 9.976728021172281,
+   "shuffled_sd_median": 10.057988900012635,
+   "ratio": 1.0081450430108854,
+   "decade_ratio": 0.9988650910234029,
+   "volpath_ratio": 1.141678184864924
+  },
+  "US_GDP": {
+   "real_sd": 1.0616052434240264,
+   "shuffled_sd_median": 1.0757100628075382,
+   "ratio": 1.0132863128464016,
+   "decade_ratio": 1.004954239645993,
+   "volpath_ratio": 1.2129946125294329
+  },
+  "US_INDPRO": {
+   "real_sd": 1.008852968680662,
+   "shuffled_sd_median": 1.0668281588377386,
+   "ratio": 1.0574664415498467,
+   "decade_ratio": 1.0510390386753485,
+   "volpath_ratio": 1.1588634447403405
+  },
+  "US_INDPRO_1919": {
+   "real_sd": 1.6421372939531602,
+   "shuffled_sd_median": 1.8866329328031801,
+   "ratio": 1.1488886707282795
+  },
+  "US_UNRATE": {
+   "real_sd": 0.40736887742757183,
+   "shuffled_sd_median": 0.41079859729006185,
+   "ratio": 1.0084191995327376,
+   "decade_ratio": 1.0041026248732225,
+   "volpath_ratio": 1.23018299290487
+  },
+  "US_GDP_ANNUAL": {
+   "real_sd": 1.942296090809103,
+   "shuffled_sd_median": 2.0302886709248367,
+   "ratio": 1.0453033811539407,
+   "decade_ratio": 0.9953411704411196,
+   "volpath_ratio": 1.286748165356243
+  }
+ }
+}

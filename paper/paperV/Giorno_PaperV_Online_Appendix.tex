@@ -1,0 +1,239 @@
+\documentclass[11pt]{article}
+% =====================================================================
+% Paper V -- A New Methodology for True Cycles: Why We Should Never Use the HP, Hamilton or Any Other Filter
+% One self-contained file. References are written out at the end.
+% Figures: fig_placebo_ratio, fig_step_response, fig_filter_periods,
+%          fig_macro_cycles_ours (pdf files in the same folder).
+% =====================================================================
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\onehalfspacing
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+% Orange boxes: work still to be done before submission
+\newtcolorbox{opencase}[1]{colback=orange!6,colframe=orange!70!black,fonttitle=\bfseries\small,
+  title={Open case #1},breakable,left=4pt,right=4pt,top=2pt,bottom=2pt}
+
+\renewcommand{\thetable}{OA\arabic{table}}
+\renewcommand{\thefigure}{OA\arabic{figure}}
+\renewcommand{\thesection}{OA\arabic{section}}
+\title{\textbf{Online Appendix to\\ ``A New Methodology for True Cycles: Why We Should Never Use the HP, Hamilton or Any Other Filter''}}
+\author{J.\ Giorno \and Maria Helena Parolin Ambrosio Giorno}
+\date{Draft, 23 November 2026}
+\begin{document}
+\maketitle
+
+\noindent This appendix reports the robustness checks and details summarized in the paper. All numbers come from the scripts of the replication repository; each table names its script.
+
+\section{Robustness of the simulations}\label{oa:robust}
+
+We repeat the known-truth simulations of Section 3.1 of the paper (300 quarters, 100 samples per design) with other settings of the filters and with two new designs: a planted cycle with $\zeta=0.5$, the damping estimated in US data, and a design in which one shock drives both the trend and the cycle (the cycle shock is minus the trend shock), as in the It\^o pair of the paper. Methods: HP with $\lambda=400$, 1{,}600 and 6{,}400; the one-sided HP filter (the last point of the filter run on data up to each date); Hamilton with $h=4$, 8 and 12; and our model (test at 5\%, then the real-time filter or the smoother).
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccccc}
+\toprule
+ & \multicolumn{2}{c}{Random walk} & \multicolumn{2}{c}{Planted cycle, $\zeta=0.1$} & \multicolumn{2}{c}{Planted cycle, $\zeta=0.5$} & \multicolumn{2}{c}{Shared shock, $\zeta=0.5$}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Method & Cycle s.d.\ (\%) & Period (years) & Corr.\ level & Corr.\ change & Corr.\ level & Corr.\ change & Corr.\ level & Corr.\ change\\
+\midrule
+HP, $\lambda=400$ & 2.1 & 4.7 & 0.78 & 0.48 & 0.65 & 0.56 & 0.55 & 0.31 \\
+HP, $\lambda=1600$ & 2.5 & 6.4 & 0.80 & 0.54 & 0.70 & 0.59 & 0.59 & 0.34 \\
+HP, $\lambda=6400$ & 3.0 & 8.8 & 0.79 & 0.55 & 0.72 & 0.60 & 0.59 & 0.35 \\
+HP, $\lambda=1600$, one-sided & 2.6 & 8.3 & 0.54 & 0.41 & 0.40 & 0.50 & 0.05 & 0.29 \\
+Hamilton, $h=4$ & 3.8 & 7.8 & 0.34 & 0.20 & 0.45 & 0.40 & 0.12 & 0.23 \\
+Hamilton, $h=8$ & 5.1 & 14.0 & 0.68 & 0.45 & 0.61 & 0.51 & 0.20 & 0.28 \\
+Hamilton, $h=12$ & 6.1 & 23.3 & 0.55 & 0.42 & 0.57 & 0.49 & 0.23 & 0.27 \\
+Our model, real time (test first) & -- & -- & 0.78 & 0.78 & 0.62 & 0.68 & 0.00 & 0.00 \\
+Our model, two-sided (test first) & -- & -- & 0.85 & 0.86 & 0.71 & 0.75 & 0.00 & 0.00 \\
+\midrule
+Our test: share of samples with a cycle found & 6\% &  & 99\% &  & 98\% &  & 32\% &  \\
+\bottomrule
+\end{tabular}}
+\caption{Robustness of the known-truth simulations: medians over 100 samples of 300 quarters (shares of samples for the last row). ``Corr.\ level'' and ``Corr.\ change'': correlation of the estimate with the true cycle and with its quarterly change. For our model, the cycle is set to zero when the test does not reject. Script: \texttt{paperV\_robust.py}.}
+\label{tab:oa1}
+\end{table}
+
+The results show three things. First, the failure of the filters does not depend on their settings. In random walks, HP reports cycles of 4.7 to 8.8 years and Hamilton swings of 7.8 to 23.3 years, whatever $\lambda$ or $h$ is used; and our test finds a cycle in 6\% of them. The one-sided HP filter, the fair real-time competitor of our real-time filter, follows the level of a planted cycle much less well than the two-sided filter (0.54). Second, with $\zeta=0.5$, our test still finds the cycle in 98\% of the samples, and our smoother still follows it best (correlations 0.71 and 0.75, against 0.70 and 0.59 for HP). Third, the shared-shock design marks the direction of future research. The present model assumes independent shocks; when one shock moves the trend up and the cycle down, part of the cycle moves with the trend, and our test finds the planted cycle in 32\% of the samples (without the test, our smoother has correlations of 0.48 and 0.50 with the true cycle, against 0.59 for HP in level). A more general model, with a correlation between the trend and cycle shocks that includes independent shocks and the single-shock It\^o pair as special cases, is the next step of this research (Section 6.4 of the paper).
+
+\section{The pandemic as jumps}\label{oa:pandemic}
+
+We model the pandemic as one jump $J$ in 2020Q2 (April 2020 for the monthly series), split as in the structural model: a share $1-\varphi$ is permanent and a share $\varphi$ fades at speed $\kappa_J$. Relative to the pre-pandemic path (a linear trend fitted to 2015--2019 for the log series; the 2019 average for the unemployment rate), the deviation after the jump is $(1-\varphi)J+\varphi J e^{-\kappa_J(t-t_0)}$, fitted by nonlinear least squares up to the end of 2021. We remove this jump component from the series and run the full-sample oscillation test again, with the same volatility-path bootstrap as in the paper (99 draws).
+
+\begin{table}[H]
+\centering
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+ & Jump $J$ & Transitory & Permanent & Half-life & \multicolumn{2}{c}{Oscillation test, full sample} & Period\\
+\cmidrule(lr){6-7}
+Series & & share $\varphi$ & part & (months) & $p$, original & $p$, jump removed & (years)\\
+\midrule
+Real GDP, quarterly & -10.0\% & 0.94 & -0.6\% & 2.3 & 0.01 & 0.01 & 5.2 \\
+Industrial production, monthly & -20.5\% & 0.79 & -4.2\% & 2.0 & 0.01 & 0.01 & 4.0 \\
+Unemployment rate, monthly & 11.1 pp & 0.91 & 1.0 pp & 3.3 & 0.93 & 0.01 & 6.1 \\
+\bottomrule
+\end{tabular}}
+\caption{The pandemic as a jump split into a permanent and a transitory part. ``$p$, original'': the full-sample test of the paper; ``$p$, jump removed'': the same test after removing the estimated jump component. Script: \texttt{paperV\_pandemic.py}.}
+\label{tab:oa2}
+\end{table}
+
+The results show that most of the pandemic jump was transitory (between 79\% and 94\%), with a half-life of a few months. Once it is modelled as a jump, the full-sample test rejects the hypothesis of no cycle in the three series, including unemployment, where the original full-sample test did not reject. The periods, 5.2, 4.0 and 6.1 years, are close to the estimates with data up to 2019.
+
+\section{Placebo 1 keeping the volatility path}\label{oa:het}
+
+Proposition 1 of the paper assumes growth rates with the same distribution over time. A referee may ask: GDP growth was much less volatile after the mid-1980s, and unemployment jumped by ten points in 2020; does a simple shuffle create a false contrast by mixing calm and volatile periods? To answer this question, we repeat Placebo 1 with two shuffles that keep the volatility path of each series:
+\begin{itemize}[leftmargin=*]
+\item \textbf{Shuffle within decades.} The growth rates are shuffled only inside each calendar decade. The 1950s stay in the 1950s, the calm years after 1984 stay calm, and the pandemic stays in the 2020s.
+\item \textbf{Shuffle with the volatility path.} We divide each growth rate by an EWMA estimate of its volatility, shuffle these standardized values, and multiply each one back by the real volatility of its new date. This is the same volatility path used in the bootstrap of our test (Section 4.6 of the paper).
+\end{itemize}
+Both shuffles still destroy the order of the growth rates, so they still destroy any true cycle. We draw 100 copies of each series with each shuffle.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccccc}
+\toprule
+ & \multicolumn{2}{c}{Real GDP, quarterly} & \multicolumn{2}{c}{Ind.\ production} & \multicolumn{2}{c}{Unemployment rate} & \multicolumn{2}{c}{Real GDP, annual}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Method & Decade & Vol.\ path & Decade & Vol.\ path & Decade & Vol.\ path & Decade & Vol.\ path\\
+\midrule
+HP ($\lambda$ as in the text) & 85 & 105 & 68 & 75 & 94 & 112 & 93 & 121 \\
+Baxter--King & 78 & 101 & 63 & 73 & 82 & 106 & 98 & 131 \\
+Christiano--Fitzgerald & 81 & 99 & 63 & 70 & 96 & 110 & 97 & 124 \\
+Hamilton & 86 & 112 & 75 & 88 & 101 & 138 & 94 & 127 \\
+Clark (1987) & 70 & 120 & 5 & 11 & 4 & 16 & 51 & 97 \\
+Harvey (1989) & 72 & 109 & 9 & 13 & 11 & 23 & 95 & 132 \\
+Dias and Dias (2010) & 100 & 121 & 105 & 116 & 100 & 123 & 100 & 129 \\
+\bottomrule
+\end{tabular}}
+\caption{Placebo 1 keeping the volatility path, all filters: share of the cycle reproduced by 100 shuffled copies (\%). ``Decade'': growth rates shuffled within each calendar decade. ``Vol.\ path'': growth rates standardized by an EWMA volatility, shuffled, and multiplied back by the real volatility of their new date. Scripts: \texttt{paperV\_hetero.py}, \texttt{paperV\_uc.py}, \texttt{dias2010.py}.}
+\label{tab:hetero}
+\end{table}
+
+The results show that keeping the volatility path does not save any filter. For the mechanical filters, the shuffled data reproduce between 63\% and 138\% of the cycle, and even more when the volatility path is kept: in quarterly GDP, 105\% of the HP cycle and 112\% of the Hamilton cycle. The Clark and Harvey models still report much smaller cycles in shuffled industrial production and unemployment (at most 16\% and 23\%), but in quarterly GDP, when the volatility path is kept, the shuffled copies reproduce 120\% of the Clark cycle and 109\% of the Harvey cycle. The 2010 measure stays at or above 100\%. In simple words, the filters report a cycle because of the size of the growth rates, and mostly because of the large ones, not because of their order.
+
+
+\paragraph{Our test.} Table~\ref{tab:oa3b} reports our test in the same shuffles.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{Cycle found in shuffles} & \multicolumn{2}{c}{Permutation $p$, real series}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Series & Decade & Vol.\ path & Decade & Vol.\ path\\
+\midrule
+S\&P 500, quarterly & 31\% & 41\% & 0.72 & 0.82 \\
+Real GDP, quarterly & 2\% & 5\% & 0.01 & 0.04 \\
+Industrial production, monthly & 1\% & 4\% & 0.01 & 0.01 \\
+Unemployment rate, monthly & 0\% & 0\% & 0.91 & 0.83 \\
+Real GDP, annual & 1\% & 4\% & 0.65 & 0.73 \\
+\bottomrule
+\end{tabular}
+\caption{Our test in the placebo tests that keep the volatility path (100 copies per shuffle). ``Cycle found in shuffles'': share of copies where the statistic is above the critical value used for the real series. ``Permutation $p$'': share of copies whose statistic is at least as large as that of the real series. Macro series use the oscillation test. Script: \texttt{paperV\_hetero.py}.}
+\label{tab:oa3b}
+\end{table}
+
+\section{The Clark model with correlated shocks}\label{oa:mnz}
+
+Morley, Nelson and Zivot (2003) showed that when the trend and cycle shocks of the Clark model are allowed to be correlated, the model gives the Beveridge--Nelson decomposition. This is the discrete-time form of the It\^o pair~(equation (9) of the paper), so it is the closest model to the 2010 method. We estimate it with a random-walk trend, $\tau_t=\mu+\tau_{t-1}+\eta_t$, an AR(2) cycle and a correlation $\rho$ between $\eta_t$ and the cycle shock, by exact maximum likelihood.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccccccc}
+\toprule
+ & \multicolumn{5}{c}{Full sample} & \multicolumn{5}{c}{Up to 2019}\\
+\cmidrule(lr){2-6}\cmidrule(lr){7-11}
+Series & $\rho$ & $\phi_1$ & $\phi_2$ & Discriminant (s.e.) & Period (years) & $\rho$ & $\phi_1$ & $\phi_2$ & Discriminant (s.e.) & Period (years)\\
+\midrule
+S\&P 500, quarterly & $-1.00$ & $1.28$ & $-0.90$ & $-1.97^{***}$ (0.06) & 1.9 & $-1.00$ & $1.19$ & $-0.84$ & $-1.95^{***}$ (0.10) & 1.8 \\
+Real GDP, quarterly & $-1.00$ & $1.49$ & $-0.97$ & $-1.67^{***}$ (0.05) & 2.2 & $-0.92$ & $1.24$ & $-0.64$ & $-1.02^{***}$ (0.23) & 2.3 \\
+Industrial production, monthly & $-1.00$ & $0.55$ & $0.13$ & $0.81^{***}$ (0.30) & real roots & $-1.00$ & $1.73$ & $-0.75$ & $-0.02$ (0.05) & 6.0 \\
+Unemployment rate, monthly & $-0.59$ & $1.02$ & $-0.05$ & $0.84^{**}$ (0.43) & real roots & $-1.00$ & $1.36$ & $-0.49$ & $-0.10$ (0.13) & 2.3 \\
+\bottomrule
+\end{tabular}}
+\caption{The Clark model with correlated trend and cycle shocks (Morley, Nelson and Zivot, 2003). $\rho$: correlation between the trend and cycle shocks. The cycle oscillates only when the discriminant $\phi_1^2+4\phi_2$ is negative; $^{***}$, $^{**}$, $^{*}$: different from zero at 1\%, 5\% and 10\%. Standard errors near the boundary $|\rho|=1$ are not reliable. Script: \texttt{paperV\_uc\_tests.py}.}
+\label{tab:mnz}
+\end{table}
+
+Two results stand out. First, the estimated correlation is at the boundary, $\rho\approx-1$, in 6 of the 8 estimations. A correlation of $-1$ means that one shock moves the trend up and the cycle down, which is exactly the single-shock It\^o pair~(equation (9) of the paper) behind the 2010 method. In GDP up to 2019 we obtain $\rho=-0.92$, $\phi_1=1.24$ and $\phi_2=-0.64$, close to the estimates of Morley, Nelson and Zivot (2003). However, a correlation at the boundary also shows that the model has difficulty separating the two shocks with these samples. Second, this model also fails the second placebo: in the S\&P~500 it finds a cycle with a period of 1.9 years and a discriminant of -1.97 (standard error 0.06). Since the correlation is at the boundary, this standard error must be read with care, but the point estimate is a clear cycle in a series where the true cycle is zero. Thus, correlated shocks bring the Clark model closer to the It\^o pair, but they do not give it a test of whether a cycle exists.
+
+
+\section{Replication of the 2010 Monte Carlo}\label{oa:d10}
+
+\begin{table}[H]
+\centering
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccc}
+\toprule
+\multicolumn{4}{l}{\emph{Replication of the 2010 Monte Carlo (correlation with cycle plus error; 1{,}000 samples of 100)}}\\
+\midrule
+ & 2010 paper & 2010 estimator, rebuilt & HP ($\lambda=1600$)\\
+\midrule
+Model I, stochastic trend $\sum ER_t$ & 0.99 & 0.95 & 0.63 \\
+Model I, stochastic trend as printed ($T\cdot ER_t$) & 0.99 & 0.86 & 0.86 \\
+Model II, switching trend & 0.99 & 0.97 & 0.98 \\
+Model III, permanent break & 0.79 & 0.79 & 0.79 \\
+\bottomrule
+\end{tabular}}
+\caption{The Dias and Dias (2010) estimator, rebuilt from the published description with $k=2$ lags. The table uses the three data-generating processes of the 2010 paper; in Model I, the stochastic trend printed as $T\cdot ER_t$ is read as the Beveridge--Nelson random walk $\sum ER_t$, and both readings are shown. Script: \texttt{dias2010.py}.}
+\label{tab:oa5}
+\end{table}
+
+The rebuilt estimator reproduces the published results: 0.79 against 0.79 in Model III and 0.97 against 0.99 in Model II. In Model I, with the Beveridge--Nelson random-walk trend, it reaches 0.95 against 0.63 for HP. In Models II and III the cycle is a fixed share of the error, so cycle plus error is white noise and HP recovers it as well.
+
+\section{Periods reported by the filters}\label{oa:periods}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.88\textwidth]{fig_filter_periods.pdf}
+\caption{Period at the peak of the spectrum of the cycle reported by each filter, in 200 simulated samples per process and in 200 shuffled copies of the quarterly S\&P~500. Boxes show the interquartile range, and lines show the 5th and 95th percentiles (values above 30 years are shown at 30).}
+\label{fig:oa1}
+\end{figure}
+
+\section{Spectral density of the growth rate}\label{oa:spec}
+
+Observed at intervals $\Delta$, the cycle $(x_t,v_t)$ is a bivariate VAR(1) with transition matrix $e^{A\Delta}$, where $A=\begin{pmatrix}0&1\\-\omega^2&-2\zeta\omega\end{pmatrix}$. Hence, $x_t$ is an ARMA(2,1) with complex roots $\exp\{(-\zeta\omega\pm i\omega\sqrt{1-\zeta^2})\Delta\}$ when $\zeta<1$. The irregular part is an AR(1) with root $e^{-\kappa\Delta}$. The spectral density of $\Delta y_t$ is
+\[
+g(\nu)=\frac{\sigma_f^2\Delta}{2\pi}+|1-e^{-i\nu}|^2\big[g_x(\nu)+g_u(\nu)\big],
+\]
+where $g_x$ and $g_u$ are the spectral densities of the observed cycle and irregular part. In simple words, the first term is the flat contribution of the trend, and the second term is the contribution of the cycle and irregular part after differencing. Together, $\Delta y_t$ is an ARMA(3,3). The cycle is identified by its pair of complex roots. The code computes $g(\nu)$ in closed form (\texttt{structural\_pricing.dy\_spectrum}).
+
+
+\section{Starting values of the Clark and Harvey models}\label{oa:init}
+
+We start the trend with an exact diffuse initialization and the cycle with its stationary (long-run) distribution. This detail matters. With the approximate diffuse start that is the default of common software, the cycle receives a free initial value, and a decaying wave can fit the first years of the sample: in our first runs, it produced a large false ``cycle'' in the S\&P~500 that was only the crash of 1929 dying out.
+
+\section{Replication}\label{oa:repl}
+
+All results come from the Python scripts in the replication repository: \texttt{structural\_pricing.py} (model, Whittle estimation, Kalman filter); \texttt{filters.py} (known-truth simulations and the S\&P~500 placebo for the mechanical filters); \texttt{paperV\_recovery.py} (recovery of a known cycle, the permanent shock); \texttt{paperV\_step\_structural.py} (our model's response to the permanent shock); \texttt{macro\_controls.py}, \texttt{annual\_controls.py}, \texttt{annual\_power.py} (US macroeconomic placebo and our test); \texttt{paperV\_uc.py} (Clark and Harvey); \texttt{paperV\_uc\_tests.py} (Harvey with a test; Clark with correlated shocks); \texttt{paperV\_hetero.py} (shuffles that keep the volatility path); \texttt{dias2010.py} (the 2010 estimator rebuilt and replicated); \texttt{paperV\_robust.py} (Section OA1); \texttt{paperV\_pandemic.py} (Section OA2); \texttt{macro\_figure.py} and \texttt{paperV\_figures.py} (figures). Random seeds are fixed in each script, and \texttt{paper/fill\_paperV.py} fills every number of the paper and of this appendix from the results files.
+
+\end{document}

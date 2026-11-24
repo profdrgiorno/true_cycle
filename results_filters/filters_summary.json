@@ -1,0 +1,202 @@
+{
+  "critical_value_95": 9.59291062936979,
+  "n_quarters": 300,
+  "reps": 200,
+  "dgps": {
+    "Random walk": {
+      "structural_detection_rate": 0.06,
+      "structural_period_median_when_detected": 3.8646484178910576,
+      "HP": {
+        "period_median": 6.25,
+        "period_iqr": [
+          5.357142857142857,
+          7.5
+        ],
+        "sd_median": 0.025082220191801702,
+        "ar2_complex_share": 0.065
+      },
+      "BK": {
+        "period_median": 5.3076923076923075,
+        "period_iqr": [
+          4.6000000000000005,
+          6.2727272727272725
+        ],
+        "sd_median": 0.022703504552379974,
+        "ar2_complex_share": 1.0
+      },
+      "CF": {
+        "period_median": 6.25,
+        "period_iqr": [
+          5.357142857142857,
+          6.25
+        ],
+        "sd_median": 0.02229621383173399,
+        "ar2_complex_share": 1.0
+      },
+      "Hamilton": {
+        "period_median": 18.0625,
+        "period_iqr": [
+          10.321428571428571,
+          24.083333333333336
+        ],
+        "sd_median": 0.0523366421687039,
+        "ar2_complex_share": 0.0
+      }
+    },
+    "Random walk + irregular": {
+      "structural_detection_rate": 0.05,
+      "structural_period_median_when_detected": 1.57946712616664,
+      "HP": {
+        "period_median": 6.25,
+        "period_iqr": [
+          5.0,
+          6.818181818181818
+        ],
+        "sd_median": 0.02256879628733521,
+        "ar2_complex_share": 0.07
+      },
+      "BK": {
+        "period_median": 5.3076923076923075,
+        "period_iqr": [
+          4.3125,
+          6.2727272727272725
+        ],
+        "sd_median": 0.020072247567092673,
+        "ar2_complex_share": 1.0
+      },
+      "CF": {
+        "period_median": 5.769230769230769,
+        "period_iqr": [
+          5.267857142857142,
+          6.25
+        ],
+        "sd_median": 0.0201593735905913,
+        "ar2_complex_share": 1.0
+      },
+      "Hamilton": {
+        "period_median": 14.45,
+        "period_iqr": [
+          8.027777777777777,
+          24.083333333333336
+        ],
+        "sd_median": 0.04489311513528346,
+        "ar2_complex_share": 0.0
+      }
+    },
+    "Random walk + genuine cycle": {
+      "structural_detection_rate": 1.0,
+      "structural_period_median_when_detected": 5.074761161324842,
+      "HP": {
+        "period_median": 5.0,
+        "period_iqr": [
+          5.0,
+          5.357142857142857
+        ],
+        "sd_median": 0.02457586849799709,
+        "ar2_complex_share": 0.145
+      },
+      "BK": {
+        "period_median": 4.928571428571428,
+        "period_iqr": [
+          4.928571428571428,
+          5.3076923076923075
+        ],
+        "sd_median": 0.024142710676725618,
+        "ar2_complex_share": 1.0
+      },
+      "CF": {
+        "period_median": 5.357142857142857,
+        "period_iqr": [
+          5.0,
+          5.769230769230769
+        ],
+        "sd_median": 0.024879723293827274,
+        "ar2_complex_share": 1.0
+      },
+      "Hamilton": {
+        "period_median": 5.160714285714286,
+        "period_iqr": [
+          4.816666666666666,
+          5.5576923076923075
+        ],
+        "sd_median": 0.0451775261790298,
+        "ar2_complex_share": 0.0
+      }
+    }
+  },
+  "placebo_sp500_quarterly": {
+    "real": {
+      "HP": {
+        "period": 8.25,
+        "sd": 0.13455560663730465,
+        "ar2_complex": false,
+        "ar2_period": NaN
+      },
+      "BK": {
+        "period": 8.454545454545453,
+        "sd": 0.11547629345065223,
+        "ar2_complex": true,
+        "ar2_period": 3.6140830784382216
+      },
+      "CF": {
+        "period": 6.6,
+        "sd": 0.12112034688044696,
+        "ar2_complex": true,
+        "ar2_period": 3.6993302868635722
+      },
+      "Hamilton": {
+        "period": 8.020833333333334,
+        "sd": 0.28304504832172633,
+        "ar2_complex": false,
+        "ar2_period": NaN
+      },
+      "structural": {
+        "lr": 4.4907668496017035,
+        "period": 3.518593972013947,
+        "zeta": 0.030000000000007087,
+        "boot_p": 0.485,
+        "boot_q95": 9.110581192285617
+      }
+    },
+    "shuffled": {
+      "HP": {
+        "period_median": 6.6,
+        "period_iqr": [
+          5.5,
+          7.615384615384615
+        ],
+        "sd_median": 0.1317353646405402,
+        "ar2_complex_share": 0.045
+      },
+      "BK": {
+        "period_median": 5.470588235294118,
+        "period_iqr": [
+          4.6499999999999995,
+          6.770604395604395
+        ],
+        "sd_median": 0.11912022962080188,
+        "ar2_complex_share": 1.0
+      },
+      "CF": {
+        "period_median": 6.187499999999999,
+        "period_iqr": [
+          5.742647058823529,
+          6.6
+        ],
+        "sd_median": 0.11656291566558591,
+        "ar2_complex_share": 1.0
+      },
+      "Hamilton": {
+        "period_median": 12.03125,
+        "period_iqr": [
+          8.020833333333334,
+          19.25
+        ],
+        "sd_median": 0.2833302434671401,
+        "ar2_complex_share": 0.0
+      },
+      "structural_rejection_rate_at_real_q95": 0.04
+    }
+  },
+  "sp500_quarters": 396
+}

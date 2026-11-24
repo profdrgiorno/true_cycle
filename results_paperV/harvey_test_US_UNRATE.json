@@ -1,0 +1,26 @@
+{
+ "series": "US_UNRATE",
+ "end": null,
+ "n": 946,
+ "lr": 9.543238006621436,
+ "boot_p": 0.16,
+ "boot_median": 5.066167388055419,
+ "boot_max": 922.7972334927878,
+ "boot_q95": 13.852515216133504,
+ "alt_params": {
+  "sigma2.irregular": 2.131801091905937e-09,
+  "sigma2.level": 0.01910661648319038,
+  "sigma2.trend": 3.807250362934229e-08,
+  "sigma2.cycle": 0.14456838177998144,
+  "frequency.cycle": 0.04363328286166759,
+  "damping.cycle": 0.9601488350564331
+ },
+ "null_params": {
+  "sigma2.irregular": 1.2730170585810642e-09,
+  "sigma2.level": 0.16995954007128597,
+  "sigma2.trend": 1.116131934213168e-11
+ },
+ "period_years": 11.99998581950127,
+ "damping": 0.9601488350564331,
+ "cycle_var": 0.14456838177998144
+}

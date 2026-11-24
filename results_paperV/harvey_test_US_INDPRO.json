@@ -1,0 +1,26 @@
+{
+ "series": "US_INDPRO",
+ "end": null,
+ "n": 946,
+ "lr": 60.20845558136898,
+ "boot_p": 0.06,
+ "boot_median": 9.381120110852862,
+ "boot_max": 2849.0037335244656,
+ "boot_q95": 301.8793049246422,
+ "alt_params": {
+  "sigma2.irregular": 4.54663738974671e-11,
+  "sigma2.level": 1.3292414729394707e-09,
+  "sigma2.trend": 0.0016744290087227758,
+  "sigma2.cycle": 0.8881893588802299,
+  "frequency.cycle": 0.13487255626254596,
+  "damping.cycle": 0.9625701694022091
+ },
+ "null_params": {
+  "sigma2.irregular": 4.7652508609044075e-11,
+  "sigma2.level": 0.9220209999415647,
+  "sigma2.trend": 0.04352347570069928
+ },
+ "period_years": 3.882174328920182,
+ "damping": 0.9625701694022091,
+ "cycle_var": 0.8881893588802299
+}
